@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คำนวณการนับคาร์บ</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="card">
+    <h2>คำนวณการนับคาร์บ</h2>
+    
+    <div class="form-group">
+      <label>จำนวนหน่วยบริโภคต่อภาชนะบรรจุ:</label>
+      <input type="number" id="servings" value="2" step="any">
+    </div>
+
+    <div class="form-group">
+      <label>คาร์โบไฮเดรตทั้งหมด (กรัม):</label>
+      <input type="number" id="totalCarbs" value="17" step="any">
+    </div>
+
+    <div class="form-group">
+      <label>ใยอาหาร (กรัม):</label>
+      <input type="number" id="fiber" value="2" step="any">
+    </div>
+
+    <div class="form-group">
+      <label>น้ำตาลระบุบนฉลาก (กรัม):</label>
+      <input type="number" id="sugar" value="6" step="any">
+    </div>
+
+    <div class="form-group">
+      <label>ประเภทอาหาร:</label>
+      <select id="foodType">
+        <option value="12">ของเหลว (หาร 12)</option>
+        <option value="15">ของแข็ง (หาร 15)</option>
+      </select>
+    </div>
+
+    <button onclick="calculateCarbs()">คำนวณคาร์บ</button>
+
+    <div class="result-box" id="result" style="display:none;">
+      <div class="result-item">คาร์โบไฮเดรตสุทธิ/หน่วยบริโภค: <span id="netPerServing">0</span> กรัม</div>
+      <div class="result-item">คาร์โบไฮเดรตสุทธิทั้งผลิตภัณฑ์: <span id="totalNetCarbs">0</span> กรัม</div>
+      <div class="result-item">น้ำตาลระบุบนฉลากรวมทั้งหมด: <span id="totalSugar" style="font-weight:bold; color:#d97706;">0</span> กรัม</div>
+      
+      <hr style="border: 0.5px solid #bbf7d0; margin: 12px 0;">
+      
+      <div class="result-item">จำนวนคาร์บที่นับได้: <span id="finalCarbs" class="highlight">0</span> คาร์บ</div>
+      <div class="result-item-danger">
+        เทียบเท่าคาร์บ+น้ำตาลรวมกันประมาณ: <span id="teaspoons" class="highlight-danger">0</span> ช้อนชา
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
